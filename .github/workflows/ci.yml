@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+      - name: Build release baihe-server
+        run: cargo build --release -p baihe-server
+
+      - name: Verify zero OpenSSL dynamic linkage
+        run: |
+          ldd target/release/baihe-server
+          if ldd target/release/baihe-server | grep -iE 'ssl|crypto'; then
+            echo "Unexpected OpenSSL/libcrypto linkage detected"
+            exit 1
+          fi
+
+      - name: Run 5-stage end-to-end self-test
+        run: ./target/release/baihe-server --self-test

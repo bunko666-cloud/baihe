@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B1120"
+    android:padding="12dp">
+
+    <!-- Top Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#111827"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="台灣百合 Baihe"
+                android:textColor="#F8FAFC"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvModeBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="啟動中"
+                android:textColor="#38BDF8"
+                android:background="#1E293B"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSubInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="後量子 X25519+ML-KEM-768 · 零中心伺服器"
+            android:textColor="#94A3B8"
+            android:textSize="11sp"
+            android:layout_marginTop="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <EditText
+                android:id="@+id/etDeviceName"
+                android:layout_width="120dp"
+                android:layout_height="38dp"
+                android:hint="裝置名稱"
+                android:text="Android-A56"
+                android:textColor="#E2E8F0"
+                android:textColorHint="#64748B"
+                android:background="#0F172A"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:textSize="12sp"
+                android:singleLine="true" />
+
+            <EditText
+                android:id="@+id/etServerTicket"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="6dp"
+                android:hint="貼上伺服器 Node Ticket"
+                android:textColor="#E2E8F0"
+                android:textColorHint="#64748B"
+                android:background="#0F172A"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:textSize="12sp"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnPaste"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="貼上"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:background="#334155" />
+
+            <Button
+                android:id="@+id/btnBindSync"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1.6"
+                android:layout_marginLeft="6dp"
+                android:text="綁定並同步"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:background="#0284C7" />
+
+            <Button
+                android:id="@+id/btnCopyMine"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1.6"
+                android:layout_marginLeft="6dp"
+                android:text="複製我的連線碼"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:background="#1E293B" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Topic Filter Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnFilterAll"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:text="全部"
+            android:textSize="12sp"
+            android:textColor="#FFFFFF"
+            android:background="#0284C7" />
+
+        <Button
+            android:id="@+id/btnFilterAlert"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:text="告警"
+            android:textSize="12sp"
+            android:textColor="#CBD5E1"
+            android:background="#1E293B" />
+
+        <Button
+            android:id="@+id/btnFilterApproval"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:text="簽核"
+            android:textSize="12sp"
+            android:textColor="#CBD5E1"
+            android:background="#1E293B" />
+
+        <Button
+            android:id="@+id/btnFilterChat"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:text="對話"
+            android:textSize="12sp"
+            android:textColor="#CBD5E1"
+            android:background="#1E293B" />
+    </LinearLayout>
+
+    <!-- Rich Message Cards -->
+    <ScrollView
+        android:id="@+id/scrollMessages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/cardsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <!-- Bottom Free-Text Input Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:hint="輸入回報或雙向加密訊息..."
+            android:textColor="#F8FAFC"
+            android:textColorHint="#64748B"
+            android:background="#111827"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:textSize="13sp"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="76dp"
+            android:layout_height="42dp"
+            android:layout_marginLeft="6dp"
+            android:text="傳送"
+            android:textSize="13sp"
+            android:textColor="#FFFFFF"
+            android:background="#0284C7" />
+    </LinearLayout>
+</LinearLayout>

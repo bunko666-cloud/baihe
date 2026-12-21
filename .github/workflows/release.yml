@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-linux-x86_64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build release baihe-server
+        run: cargo build --release -p baihe-server
+
+      - name: Verify zero OpenSSL linkage and run self-test
+        run: |
+          ldd target/release/baihe-server
+          if ldd target/release/baihe-server | grep -iE 'ssl|crypto'; then
+            exit 1
+          fi
+          ./target/release/baihe-server --self-test
+
+      - name: Package release archive
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          STAGE="baihe-${TAG}-linux-x86_64"
+          mkdir -p "${STAGE}"
+          cp target/release/baihe-server "${STAGE}/"
+          cp README.md LICENSE "${STAGE}/"
+          cp -r pg-bridge "${STAGE}/"
+          tar -czf "${STAGE}.tar.gz" "${STAGE}"
+          sha256sum "${STAGE}.tar.gz" > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            baihe-*-linux-x86_64.tar.gz
+            SHA256SUMS.txt
